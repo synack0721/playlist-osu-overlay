@@ -77,6 +77,7 @@ watch(() => props.text, checkOverflow);
 }
 
 .is-overflowing .marquee-content {
+  /*noinspection CssUnresolvedCustomProperty*/
   animation: marquee-animation var(--animation-duration, 15s) linear infinite;
 }
 
@@ -85,6 +86,7 @@ watch(() => props.text, checkOverflow);
     transform: translateX(0);
   }
   to {
+    /*noinspection CssUnresolvedCustomProperty*/
     transform: translateX(calc(-1 * var(--text-width) - var(--gap)));
   }
 }

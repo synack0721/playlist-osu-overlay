@@ -387,7 +387,9 @@ watch(history, async () => {
 
 .stat-text {
   font-size: 1em;
-  //color: rgba(221, 221, 221);
+  /*
+  color: rgba(221, 221, 221);
+   */
   margin-left: 5px;
 }
 
@@ -436,6 +438,7 @@ watch(history, async () => {
   margin-left: 0;
 }
 
+/*noinspection CssUnusedSymbol*/
 .list-wrapper {
   height: 100%;
   overflow-y: auto;
@@ -446,21 +449,25 @@ watch(history, async () => {
   flex-direction: column;
 }
 
+/*noinspection CssUnusedSymbol*/
 .list-item-enter-active,
 .list-item-leave-active {
   transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
 }
 
+/*noinspection CssUnusedSymbol*/
 .list-item-enter-from {
   opacity: 0;
   transform: scale(0.6);
 }
 
+/*noinspection CssUnusedSymbol*/
 .list-item-leave-to {
   opacity: 0;
   transform: scale(0.6);
 }
 
+/*noinspection CssUnusedSymbol*/
 .list-item-move {
   transition: transform 0.4s ease;
 }
