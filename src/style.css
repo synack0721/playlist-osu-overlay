@@ -1,0 +1,19 @@
+@font-face {
+    font-family: 'Sarasa UI';
+    font-style: normal;
+    font-weight: 400;
+    /*noinspection CssUnknownTarget*/
+    src: url('/fonts/SarasaUiSC-Regular.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Sarasa UI';
+    font-style: normal;
+    font-weight: 600;
+    /*noinspection CssUnknownTarget*/
+    src: url('/fonts/SarasaUiSC-SemiBold.ttf') format('truetype');
+}
+
+#app {
+    font-family: 'Sarasa UI', sans-serif;
+}
