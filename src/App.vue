@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import TosuWSManager from "./tosu_api_binding.js"
 import type {WEBSOCKET_V2} from "tosu_api_binding.js";
-import {nextTick, onMounted, ref, watch} from "vue";
+import {computed, nextTick, onMounted, ref, watch} from "vue";
 import {TransitionPresets, useScroll, useTransition} from "@vueuse/core";
 import Maquette from "./components/Maquette.vue";
+import TrianglePlaceHolder from "./components/TrianglePlaceHolder.vue";
+import {drawTriangles} from "./assets/triangles"
 
 const host = '127.0.0.1:24050'
+
+const debugMode = ref(false)
 
 const socket = new TosuWSManager(host);
 
@@ -99,7 +103,8 @@ const maintainHistory = () => {
             play: data.play,
             background: `http://${host}/Songs/${data.folders.beatmap}/${data.files.background}`,
           })
-          history.value.push(currentPlay)
+          history.value.push(currentPlay);
+          // console.log(history.value)
           break;
         } else {
           // update record
@@ -129,13 +134,15 @@ const maintainHistory = () => {
 const processWSData = maintainHistory();
 
 onMounted(() => {
-  socket.api_v2(data => processWSData(data))
+  socket.api_v2(data => processWSData(data));
+  drawTriangles();
+  scrollToBottom();
 })
 
-// function addOne() {
-//   const newItem = {...history.value.at(Math.round(Math.random() * (history.value.length - 1)))};
-//   history.value.push(newItem);
-// }
+function addRandomRecord() {
+  const newItem = {...history.value.at(Math.round(Math.random() * (history.value.length - 1)))};
+  history.value.push(newItem);
+}
 
 // const rankPalette = {
 //   "XH": "rgba(222,222,222,0.9)",
@@ -210,27 +217,49 @@ function beatmapSRPalette(star: number) {
   return {textColor, bgColor};
 }
 
-watch(history, async () => {
-  await nextTick()
+function scrollToBottom() {
   const container = listContainer.value;
   if (container) {
     targetScroll.value = container.scrollHeight;
   }
+}
+
+watch(history, async () => {
+  await nextTick();
+  scrollToBottom();
 }, {
   deep: true
 });
 
+const numberOfSlots = computed(() => {
+  const container = listContainer.value;
+  if (!container) {
+    return 20;
+  }
+  return +(container.clientHeight / 120).toFixed(0) + 1
+})
+
 </script>
 
 <template>
-  <!--    <div @click="addOne()">add one</div>-->
-  <!--    <div>smooth:{{ smoothScroll }} Y:{{ y }} height:{{listContainer?.clientHeight || 'none'}}</div>-->
+  <div v-if="debugMode">
+    <div @click="addRandomRecord()">add one</div>
+    <div>smooth:{{ smoothScroll }} Y:{{ y }} height:{{ listContainer?.clientHeight || 'none' }}</div>
+    <div>{{ listContainer?.clientHeight }}</div>
+  </div>
   <div
       ref="listContainer"
       class="flex"
       style="height: 95vh; overflow: hidden; flex-direction: column"
   >
     <TransitionGroup name="list-item" tag="div" class="list-container">
+      <div
+          v-for="index in numberOfSlots"
+          class="record-container flex"
+          :key="index - numberOfSlots"
+      >
+        <TrianglePlaceHolder/>
+      </div>
       <div
           v-for="(record, index) in history"
           class="flex record-container"
@@ -336,6 +365,7 @@ watch(history, async () => {
   border-radius: 7px;
   height: 120px;
   width: 400px;
+  box-shadow: 0 0 20px 0 black;
 }
 
 .song-bg {
@@ -399,6 +429,7 @@ watch(history, async () => {
   left: 120px;
   width: calc(400px - 120px);
   overflow: hidden;
+  border-radius: 0 5px 5px 0;
 }
 
 .beatmap-version-container {
